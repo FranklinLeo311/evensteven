@@ -1,0 +1,10 @@
+[
+ {"id": "intro", "caption": "EvenSteven — split the bill by just talking", "say": "This is EvenSteven. Split a restaurant bill just by talking, and every friend gets a PayPal link for their exact share."},
+ {"id": "read", "caption": "AI reads the receipt: every line, tax and total", "say": "Upload a photo or PDF of the receipt. The AI reads every line, the tax and the total, and warns you if the numbers don't add up."},
+ {"id": "people", "caption": "Who was there, and who paid", "say": "Add who was there, and who paid. The money goes straight to the payer's own PayPal account, not to us."},
+ {"id": "story", "caption": "Just say who had what, in plain words", "say": "Now just say who had what, the way you would tell a friend."},
+ {"id": "result", "caption": "AI maps the story to items; code does the exact maths", "say": "The AI maps the sentence to the items, including shared and uneven portions, and writes a short note for each person. The amounts are worked out in code, not by the model. Tax and tip are spread in proportion, and the shares always add up to the receipt, to the cent."},
+ {"id": "fix", "caption": "Changed your mind? Just say so", "say": "Made a mistake? Just say so. Sam skipped the wine, and the split updates instantly."},
+ {"id": "pay", "caption": "Each friend gets their own pay page", "say": "Each friend opens their own link and sees exactly what they had and what they owe. The server creates a PayPal Orders version 2 order with the payer as the payee, and captures it after approval. Request IDs make retries safe, and the payer's screen updates live as people pay."},
+ {"id": "outro", "caption": "EvenSteven · PayPal Orders v2 + AI · evensteven-five.vercel.app", "say": "EvenSteven. Snap, say, and settle. Built for the PayPal AI Hackathon. The code is on GitHub, and you can try it live now."}
+]

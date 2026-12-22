@@ -1,0 +1,40 @@
+To: fantony@loandna.com
+Subject: EvenSteven - PayPal AI Hackathon submission details
+X-Unsent: 1
+Content-Type: text/plain; charset=utf-8
+
+EvenSteven - PayPal AI Hackathon (deadline 13 Nov 2026, 01:30 IST)
+
+LINKS
+- Live demo: https://evensteven-five.vercel.app
+- Code (GitHub): https://github.com/FranklinLeo311/evensteven
+- Demo video file: C:\Azure-Devops\PayPal-AI-Hackathon\demo-video\EvenSteven_demo.mp4 (1:46) - upload to YouTube as Unlisted
+
+STATUS (checked 13 Nov 00:52 IST)
+- Receipt reading and splitting work on the live site (Gemini).
+- Bills are stored in the Neon Postgres database.
+- PayPal sandbox is connected: the live site created sandbox order 92S109390B566163D, and the PayPal buttons load on the pay page.
+
+HOW THE PROJECT MEETS THE TECHNOLOGY REQUIREMENT
+PayPal tools (sandbox):
+- PayPal REST API, OAuth 2.0 client credentials: the backend signs in to api-m.sandbox.paypal.com.
+- Orders v2 Create Order: one order per friend's exact share. The payee is the friend who paid the bill, so the money goes straight to them.
+- Orders v2 Capture Order: collects the payment after approval and marks the share paid. The payer's bill page updates live.
+- PayPal-Request-Id: retries never create duplicate orders or double captures.
+- PayPal JavaScript SDK Smart Payment Buttons: the checkout buttons on each friend's pay page.
+- PayPal Sandbox test accounts: used to test without real money.
+
+AI tools:
+- Google Gemini (Gemini API, gemini-3.1-flash-lite with Flash fallbacks):
+  - reads the receipt photo or PDF (items, tax, tip, total, warnings);
+  - maps the group's plain-language description to items, including uneven shares and corrections;
+  - writes a note for each person.
+  It returns schema-enforced JSON.
+- Anthropic Claude (Claude Opus 5.5, Anthropic Python SDK, structured outputs) is a supported alternative, switched by AI_PROVIDER.
+- Design choice: the AI decides who had what, but code does the money maths (proportional tax/tip, largest-remainder rounding), so the shares always add up to the receipt to the cent.
+
+HOSTING (all free, no card)
+- Vercel: React UI + FastAPI as a Python function
+- Neon: Postgres
+- Keys are stored in Windows Credential Manager under personal/*
+- Redeploy with: python C:\Azure-Devops\DeployKit\deploy_vercel.py C:\Azure-Devops\PayPal-AI-Hackathon evensteven
